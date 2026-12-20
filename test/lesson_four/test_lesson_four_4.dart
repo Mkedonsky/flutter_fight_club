@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_fight_club/main.dart';
 import 'package:flutter_fight_club/pages/main_page.dart';
 import 'package:flutter_fight_club/pages/statistics_page.dart';

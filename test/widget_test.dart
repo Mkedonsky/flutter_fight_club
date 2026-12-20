@@ -1,3 +1,4 @@
+import "package:shared_preferences/shared_preferences.dart";
 import 'package:flutter_test/flutter_test.dart';
 
 import 'lesson_four/test_lesson_four_1.dart';
@@ -6,6 +7,7 @@ import 'lesson_four/test_lesson_four_3.dart';
 import 'lesson_four/test_lesson_four_4.dart';
 
 void main() {
+  setUp(() => SharedPreferences.setMockInitialValues({}));
   group("l04h01", () => runTestLecture4hometask1());
   group("l04h02", () => runTestLecture4hometask2());
   group("l04h03", () => runTestLecture4hometask3());

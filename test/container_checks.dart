@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'test_helpers.dart';
@@ -397,25 +397,6 @@ void _checkOneEdgeInsetParam({
   );
 }
 
-void _checkTextStyleProperty<T>({
-  required final String widgetName,
-  required final T? property,
-  required final String propertyName,
-  required final T rightValue,
-  final T? secondRightValue,
-}) {
-  expect(
-    property,
-    isNotNull,
-    reason: "The style of $widgetName should have not null $propertyName property",
-  );
-  expect(
-    property,
-    secondRightValue != null ? isOneOrAnother(rightValue, secondRightValue) : rightValue,
-    reason: "The style of $widgetName should have $propertyName "
-        "${secondRightValue != null ? "either $rightValue or $secondRightValue" : rightValue}",
-  );
-}
 
 class EdgeInsetsCheck {
   final double? top;

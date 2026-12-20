@@ -1,9 +1,9 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_fight_club/fight_result.dart';
 import 'package:flutter_fight_club/resources/fight_club_icons.dart';
-import 'package:rx_shared_preferences/rx_shared_preferences.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../resources/fight_club_colors.dart';
 import '../resources/fight_club_images.dart';
@@ -32,49 +32,54 @@ class FightPageState extends State<FightPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: FightClubColors.background,
-        body: SafeArea(
-          child: Column(
-            children: [
-              FightersInfo(
-                maxLivesCount: maxLive,
-                yourLivesCount: yourLives,
-                enemysLivesCount: enemysLives,
-              ),
-              const SizedBox(height: 30),
-              Expanded(
-                  child: Padding(
+      backgroundColor: FightClubColors.background,
+      body: SafeArea(
+        child: Column(
+          children: [
+            FightersInfo(
+              maxLivesCount: maxLive,
+              yourLivesCount: yourLives,
+              enemysLivesCount: enemysLives,
+            ),
+            const SizedBox(height: 30),
+            Expanded(
+              child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: ColoredBox(
                   color: FightClubColors.backgroundGameInfo,
                   child: SizedBox(
                     width: double.infinity,
                     child: Center(
-                        child: Text(
-                      gameInfoText,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                          fontSize: 10, color: FightClubColors.darkGreyText),
-                    )),
+                      child: Text(
+                        gameInfoText,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 10,
+                          color: FightClubColors.darkGreyText,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
-              )),
-              const SizedBox(height: 30),
-              ControlsWidget(
-                defendingBodyPart: defendingBodyPart,
-                selectDefendingBodyPart: _selectDefendingBodyPart,
-                attackingBodyPart: attackingBodyPart,
-                selectAttackingBodyPart: _selectAttackingBodyPart,
               ),
-              SizedBox(height: 7),
-              ActionButton(
-                text: yourLives == 0 || enemysLives == 0 ? "Back" : "Go",
-                onTap: _checkSelectAction,
-                color: _changeColorButton(),
-              ),
-            ],
-          ),
-        ));
+            ),
+            const SizedBox(height: 30),
+            ControlsWidget(
+              defendingBodyPart: defendingBodyPart,
+              selectDefendingBodyPart: _selectDefendingBodyPart,
+              attackingBodyPart: attackingBodyPart,
+              selectAttackingBodyPart: _selectAttackingBodyPart,
+            ),
+            SizedBox(height: 7),
+            ActionButton(
+              text: yourLives == 0 || enemysLives == 0 ? "Back" : "Go",
+              onTap: _checkSelectAction,
+              color: _changeColorButton(),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   void _selectDefendingBodyPart(final BodyPart value) {
@@ -109,14 +114,17 @@ class FightPageState extends State<FightPage> {
         if (youLoseLife) {
           yourLives -= 1;
         }
-        final FightResult? fightResult =
-            FightResult.calculateResult(yourLives, enemysLives);
+        final FightResult? fightResult = FightResult.calculateResult(
+          yourLives,
+          enemysLives,
+        );
         if (fightResult != null) {
-
           SharedPreferences.getInstance().then((sharedPreferences) {
             sharedPreferences.setString(
-                "last_fight_result", fightResult.result);
-             String key = "stats_${fightResult.result.toLowerCase()}";
+              "last_fight_result",
+              fightResult.result,
+            );
+            String key = "stats_${fightResult.result.toLowerCase()}";
             final int currentValue = sharedPreferences.getInt(key) ?? 0;
             sharedPreferences.setInt(key, currentValue + 1);
           });
@@ -132,7 +140,9 @@ class FightPageState extends State<FightPage> {
   }
 
   String _calculateGameInfoText(
-      final bool youLoseLife, final bool enemyLoseLife) {
+    final bool youLoseLife,
+    final bool enemyLoseLife,
+  ) {
     if (enemysLives == 0 && yourLives == 0) {
       return "Draw";
     } else if (enemysLives == 0) {
@@ -184,44 +194,45 @@ class FightersInfo extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Expanded(
-                  child: ColoredBox(color: FightClubColors.backgroundYouField)),
+                child: ColoredBox(color: FightClubColors.backgroundYouField),
+              ),
               Expanded(
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       colors: [
                         FightClubColors.backgroundYouField,
-                        FightClubColors.backgroundEnemyField
+                        FightClubColors.backgroundEnemyField,
                       ],
                     ),
                   ),
                 ),
               ),
               Expanded(
-                  child:
-                      ColoredBox(color: FightClubColors.backgroundEnemyField)),
+                child: ColoredBox(color: FightClubColors.backgroundEnemyField),
+              ),
             ],
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
               LivesWidget(
-                  overallLivesCount: maxLivesCount,
-                  currentLivesCount: yourLivesCount),
+                overallLivesCount: maxLivesCount,
+                currentLivesCount: yourLivesCount,
+              ),
               Column(
                 children: [
                   const SizedBox(height: 16),
-                  Text("You",
-                      style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w400,
-                          color: FightClubColors.darkGreyText)),
+                  Text(
+                    "You",
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w400,
+                      color: FightClubColors.darkGreyText,
+                    ),
+                  ),
                   const SizedBox(height: 12),
-                  Image.asset(
-                    FightClubImages.youAvatar,
-                    width: 93,
-                    height: 93,
-                  )
+                  Image.asset(FightClubImages.youAvatar, width: 93, height: 93),
                 ],
               ),
               SizedBox(
@@ -236,7 +247,9 @@ class FightersInfo extends StatelessWidget {
                     child: Text(
                       "vs",
                       style: TextStyle(
-                          color: FightClubColors.whiteText, fontSize: 16),
+                        color: FightClubColors.whiteText,
+                        fontSize: 16,
+                      ),
                     ),
                   ),
                 ),
@@ -244,22 +257,26 @@ class FightersInfo extends StatelessWidget {
               Column(
                 children: [
                   const SizedBox(height: 16),
-                  Text("Enemy",
-                      style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w400,
-                          color: FightClubColors.darkGreyText)),
+                  Text(
+                    "Enemy",
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w400,
+                      color: FightClubColors.darkGreyText,
+                    ),
+                  ),
                   const SizedBox(height: 12),
                   Image.asset(
                     FightClubImages.enemyAvatar,
                     width: 93,
                     height: 93,
-                  )
+                  ),
                 ],
               ),
               LivesWidget(
-                  overallLivesCount: maxLivesCount,
-                  currentLivesCount: enemysLivesCount),
+                overallLivesCount: maxLivesCount,
+                currentLivesCount: enemysLivesCount,
+              ),
             ],
           ),
         ],
@@ -276,35 +293,36 @@ class LivesWidget extends StatelessWidget {
     Key? key,
     required this.overallLivesCount,
     required this.currentLivesCount,
-  })  : assert(overallLivesCount >= 1),
-        assert(currentLivesCount >= 0),
-        assert(currentLivesCount <= overallLivesCount),
-        super(key: key);
+  }) : assert(overallLivesCount >= 1),
+       assert(currentLivesCount >= 0),
+       assert(currentLivesCount <= overallLivesCount),
+       super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Column(
       mainAxisSize: MainAxisSize.min,
-      children: List.generate(
-        overallLivesCount,
-        (index) {
-          if (index < currentLivesCount) {
-            return Padding(
-              padding: EdgeInsets.only(
-                  bottom: index < overallLivesCount - 1 ? 4 : 0),
-              child:
-                  Image.asset(FightClubIcons.heartFull, width: 18, height: 18),
-            );
-          } else {
-            return Padding(
-              padding: EdgeInsets.only(
-                  bottom: index < overallLivesCount - 1 ? 4 : 0),
-              child:
-                  Image.asset(FightClubIcons.heartEmpty, width: 18, height: 18),
-            );
-          }
-        },
-      ),
+      children: List.generate(overallLivesCount, (index) {
+        if (index < currentLivesCount) {
+          return Padding(
+            padding: EdgeInsets.only(
+              bottom: index < overallLivesCount - 1 ? 4 : 0,
+            ),
+            child: Image.asset(FightClubIcons.heartFull, width: 18, height: 18),
+          );
+        } else {
+          return Padding(
+            padding: EdgeInsets.only(
+              bottom: index < overallLivesCount - 1 ? 4 : 0,
+            ),
+            child: Image.asset(
+              FightClubIcons.heartEmpty,
+              width: 18,
+              height: 18,
+            ),
+          );
+        }
+      }),
     );
   }
 }
@@ -339,9 +357,7 @@ class BodyPartButton extends StatelessWidget {
             child: Center(
               child: Text(
                 bodyPart.name.toUpperCase(),
-                style: TextStyle(
-                  color: FightClubColors.darkGreyText,
-                ),
+                style: TextStyle(color: FightClubColors.darkGreyText),
               ),
             ),
           ),
@@ -396,24 +412,30 @@ class ControlsWidget extends StatelessWidget {
         Expanded(
           child: Column(
             children: [
-              Text("Defend".toUpperCase(),
-                  style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w400,
-                      color: FightClubColors.darkGreyText)),
+              Text(
+                "Defend".toUpperCase(),
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w400,
+                  color: FightClubColors.darkGreyText,
+                ),
+              ),
               SizedBox(height: 9),
               BodyPartButton(
-                  bodyPart: BodyPart.head,
-                  selected: defendingBodyPart == BodyPart.head,
-                  bodyPartSetter: selectDefendingBodyPart),
+                bodyPart: BodyPart.head,
+                selected: defendingBodyPart == BodyPart.head,
+                bodyPartSetter: selectDefendingBodyPart,
+              ),
               BodyPartButton(
-                  bodyPart: BodyPart.torso,
-                  selected: defendingBodyPart == BodyPart.torso,
-                  bodyPartSetter: selectDefendingBodyPart),
+                bodyPart: BodyPart.torso,
+                selected: defendingBodyPart == BodyPart.torso,
+                bodyPartSetter: selectDefendingBodyPart,
+              ),
               BodyPartButton(
-                  bodyPart: BodyPart.legs,
-                  selected: defendingBodyPart == BodyPart.legs,
-                  bodyPartSetter: selectDefendingBodyPart),
+                bodyPart: BodyPart.legs,
+                selected: defendingBodyPart == BodyPart.legs,
+                bodyPartSetter: selectDefendingBodyPart,
+              ),
             ],
           ),
         ),
@@ -421,24 +443,30 @@ class ControlsWidget extends StatelessWidget {
         Expanded(
           child: Column(
             children: [
-              Text("Attack".toUpperCase(),
-                  style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w400,
-                      color: FightClubColors.darkGreyText)),
+              Text(
+                "Attack".toUpperCase(),
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w400,
+                  color: FightClubColors.darkGreyText,
+                ),
+              ),
               const SizedBox(height: 9),
               BodyPartButton(
-                  bodyPart: BodyPart.head,
-                  selected: attackingBodyPart == BodyPart.head,
-                  bodyPartSetter: selectAttackingBodyPart),
+                bodyPart: BodyPart.head,
+                selected: attackingBodyPart == BodyPart.head,
+                bodyPartSetter: selectAttackingBodyPart,
+              ),
               BodyPartButton(
-                  bodyPart: BodyPart.torso,
-                  selected: attackingBodyPart == BodyPart.torso,
-                  bodyPartSetter: selectAttackingBodyPart),
+                bodyPart: BodyPart.torso,
+                selected: attackingBodyPart == BodyPart.torso,
+                bodyPartSetter: selectAttackingBodyPart,
+              ),
               BodyPartButton(
-                  bodyPart: BodyPart.legs,
-                  selected: attackingBodyPart == BodyPart.legs,
-                  bodyPartSetter: selectAttackingBodyPart),
+                bodyPart: BodyPart.legs,
+                selected: attackingBodyPart == BodyPart.legs,
+                bodyPartSetter: selectAttackingBodyPart,
+              ),
             ],
           ),
         ),

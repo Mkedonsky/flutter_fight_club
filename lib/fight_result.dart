@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_fight_club/resources/fight_club_colors.dart';
 
 class FightResult {
@@ -8,8 +8,8 @@ class FightResult {
   const FightResult._(this.result, this.color);
 
   static const won = FightResult._("Won", FightClubColors.green);
-  static const lost = FightResult._("Lost",FightClubColors.red);
-  static const draw = FightResult._("Draw",FightClubColors.blueButton);
+  static const lost = FightResult._("Lost", FightClubColors.red);
+  static const draw = FightResult._("Draw", FightClubColors.blueButton);
 
   static const values = [won, lost, draw];
 
@@ -18,7 +18,9 @@ class FightResult {
   }
 
   static FightResult? calculateResult(
-      final int yourLives, final int enemysLives) {
+    final int yourLives,
+    final int enemysLives,
+  ) {
     if (enemysLives == 0 && yourLives == 0) {
       return draw;
     } else if (enemysLives == 0) {

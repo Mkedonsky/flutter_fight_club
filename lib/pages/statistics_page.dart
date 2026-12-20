@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_fight_club/resources/fight_club_colors.dart';
 import 'package:flutter_fight_club/widgets/secondary_action_button.dart';
-import 'package:rx_shared_preferences/rx_shared_preferences.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class StatisticsPage extends StatelessWidget {
   const StatisticsPage({Key? key}) : super(key: key);
@@ -26,14 +26,13 @@ class _StatisticsPageContent extends StatelessWidget {
               child: Text(
                 "Statistics",
                 style: TextStyle(
-                    color: FightClubColors.darkGreyText,
-                    fontWeight: FontWeight.w400,
-                    fontSize: 24),
+                  color: FightClubColors.darkGreyText,
+                  fontWeight: FontWeight.w400,
+                  fontSize: 24,
+                ),
               ),
             ),
-            Expanded(
-              child: const SizedBox(),
-            ),
+            Expanded(child: const SizedBox()),
             FutureBuilder<SharedPreferences>(
               future: SharedPreferences.getInstance(),
               builder: (context, snapshot) {
@@ -72,17 +71,16 @@ class _StatisticsPageContent extends StatelessWidget {
                 );
               },
             ),
-            Expanded(
-              child: const SizedBox(),
-            ),
+            Expanded(child: const SizedBox()),
             Padding(
               padding: const EdgeInsets.only(bottom: 16),
               child: SecondaryActionButton(
-                  onTap: () {
-                    Navigator.of(context).pop();
-                  },
-                  text: "Back"),
-            )
+                onTap: () {
+                  Navigator.of(context).pop();
+                },
+                text: "Back",
+              ),
+            ),
           ],
         ),
       ),

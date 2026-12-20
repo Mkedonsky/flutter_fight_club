@@ -1,36 +1,27 @@
 name: flutter_fight_club
-description: A new Flutter project.
-
-# The following line prevents the package from being accidentally published to
-# pub.dev using `pub publish`. This is preferred for private packages.
-publish_to: 'none' # Remove this line if you wish to publish to pub.dev
-
+description: A turn-based fighting game with local match statistics.
+publish_to: none
 version: 1.0.0+1
 
 environment:
-  sdk: '>=3.0.0 <4.0.0'
+  sdk: '>=3.10.0 <4.0.0'
 
 dependencies:
   flutter:
     sdk: flutter
-
-  cupertino_icons: ^1.0.6
-  google_fonts: ^6.1.0
-  crypto: ^3.0.3
-  rx_shared_preferences: ^3.1.0
-
+  material_ui: ^1.1.0
+  shared_preferences: ^2.5.3
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
 
-
 flutter:
-
   uses-material-design: true
   assets:
-    - google_fonts/
     - assets/icons/
     - assets/images/
-
-
+  fonts:
+    - family: PressStart2P
+      fonts:
+        - asset: google_fonts/PressStart2P-Regular.ttf
