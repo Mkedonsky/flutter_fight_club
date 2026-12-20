@@ -21,6 +21,7 @@ build/
 # Android generated/local files
 android/local.properties
 android/.gradle/
+android/.kotlin/
 android/captures/
 android/key.properties
 

@@ -4,7 +4,7 @@ Choose where to defend and where to attack, then press **GO**. Each fighter star
 
 ## Android debug build
 
-Open this directory in Android Studio with the Flutter plugin. Use Flutter 3.50.3 stable, the Android SDK (API 36) and Java 17 or 21. No API keys are required.
+Open this directory in Android Studio with the Flutter plugin. Use Flutter 3.50.3 stable, the Android SDK (API 35 and 36) and JDK 17. No API keys are required.
 
 ```sh
 flutter pub get --enforce-lockfile
