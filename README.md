@@ -17,6 +17,6 @@ The APK is written to `build/app/outputs/flutter-apk/app-debug.apk`. GitHub Acti
 
 ## Revision notes
 
-The original screenshots come from master (95b9a7d). The game, assets and lesson tests come from hometask_widgets_3 (6bbaa4b), which includes the earlier gameplay work. The Android package remains `ru.skillbranch.flutter_fight_club`. Flutter 3.50.3 supplied the missing Gradle and iOS runner files. Check the generated iOS bundle identifier and signing team in Xcode before deploying to a device. iOS requires a separate build on macOS.
+The [original iOS screenshots](docs/screenshots/) are from commit `95b9a7d`. The game, assets and lesson tests are from commit `6bbaa4b`, which includes the earlier gameplay work. The Android package remains `ru.skillbranch.flutter_fight_club`. Flutter 3.50.3 supplied the missing Gradle and iOS runner files. Check the generated iOS bundle identifier and signing team in Xcode before deploying to a device. iOS requires a separate build on macOS.
 
 The app uses the bundled Press Start 2P font and reads the existing shared preferences keys. The menu reloads the result after returning from a fight. Tests cover navigation, the statistics screen, all three outcomes and attempts to play without choosing actions.

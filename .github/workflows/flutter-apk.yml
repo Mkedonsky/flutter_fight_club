@@ -1,9 +1,9 @@
 name: Flutter Android debug
 on:
   push:
-    branches: [master, main, revision]
+    branches: [main]
   pull_request:
-    branches: [master, main, revision]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
